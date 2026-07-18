@@ -1,6 +1,13 @@
 "use client";
 
-import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
@@ -11,6 +18,7 @@ const lines = [
 ];
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [revealed, setRevealed] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
   const rotateX = useMotionValue(0);
@@ -18,6 +26,13 @@ export function Hero() {
   const springX = useSpring(rotateX, { stiffness: 120, damping: 18 });
   const springY = useSpring(rotateY, { stiffness: 120, damping: 18 });
   const transform = useMotionTemplate`perspective(1200px) rotateX(${springX}deg) rotateY(${springY}deg)`;
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.12]);
 
   useEffect(() => {
     const t = window.setTimeout(() => setRevealed(true), 180);
@@ -40,20 +55,22 @@ export function Hero() {
   };
 
   return (
-    <section id="top" className="relative min-h-[100svh] overflow-hidden">
-      {/* Full-bleed product photography plane */}
-      <div className="absolute inset-0">
-        <Image
-          src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=2400&q=80"
-          alt="Developer workspace bathed in cool daylight — code as craft"
-          fill
-          priority
-          className="object-cover object-center scale-[1.04]"
-          sizes="100vw"
-        />
+    <section id="top" ref={sectionRef} className="relative min-h-[100svh] overflow-hidden">
+      {/* Full-bleed product photography plane with subtle parallax */}
+      <motion.div className="absolute inset-0" style={{ y: bgY }}>
+        <motion.div className="absolute inset-0" style={{ scale: bgScale }}>
+          <Image
+            src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=2400&q=80"
+            alt="Developer workspace bathed in cool daylight — code as craft"
+            fill
+            priority
+            className="object-cover object-center"
+            sizes="100vw"
+          />
+        </motion.div>
         <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(12,18,25,0.88)_0%,rgba(12,18,25,0.72)_42%,rgba(26,74,68,0.45)_100%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,rgba(227,45,38,0.18),transparent_50%)]" />
-      </div>
+      </motion.div>
 
       <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1400px] flex-col justify-end px-5 pb-16 pt-28 md:px-8 md:pb-20">
         <div className="grid items-end gap-10 lg:grid-cols-[1.15fr_0.85fr]">
@@ -123,7 +140,7 @@ export function Hero() {
               onMouseMove={onMove}
               onMouseLeave={onLeave}
               style={{ transform, transformStyle: "preserve-3d" }}
-              className="spotlight-frame clip-diag relative aspect-[4/5] w-full max-w-[420px] justify-self-end will-change-transform"
+              className="spotlight-frame clip-diag relative aspect-[4/5] w-full max-w-[420px] justify-self-end will-change-transform lg:ml-auto"
             >
               <Image
                 src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80"
@@ -132,17 +149,6 @@ export function Hero() {
                 className="object-cover"
                 sizes="420px"
               />
-              <div
-                className="absolute inset-x-6 bottom-8 z-20 border border-white/15 bg-[rgba(12,18,25,0.55)] p-5 backdrop-blur-md"
-                style={{ transform: "translateZ(40px)" }}
-              >
-                <p className="mono text-[10px] uppercase tracking-[0.2em] text-white/55">
-                  Live coda · PR #1482
-                </p>
-                <p className="mt-2 font-serif text-[1.05rem] leading-snug text-white">
-                  Merge when the narrative holds. Three risks resolved. Release note drafted.
-                </p>
-              </div>
             </motion.div>
           </motion.div>
         </div>

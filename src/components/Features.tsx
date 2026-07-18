@@ -44,11 +44,11 @@ export function Features() {
             The instrument
           </p>
           <h2 className="display mt-4 max-w-3xl text-[clamp(2.4rem,6vw,4.6rem)] font-extrabold">
-            Product photography, treated like evidence.
+            Three surfaces. One finishing practice.
           </h2>
           <p className="mt-5 max-w-xl text-[1.1rem] leading-relaxed text-surface/65">
-            Spotlighted frames. Clipped edges. One job per surface—so the tool
-            feels as considered as the work it finishes.
+            dacoda sits where work ends—pull requests, decisions, and releases—
+            and leaves behind something your team can actually ship.
           </p>
         </Reveal>
 
