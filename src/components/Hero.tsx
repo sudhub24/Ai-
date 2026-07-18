@@ -12,9 +12,9 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const lines = [
-  { text: "dacoda.ai", className: "display text-[clamp(3.4rem,12vw,9.5rem)] font-extrabold text-surface" },
-  { text: "The decisive finish", className: "display text-[clamp(1.6rem,4.2vw,3.4rem)] font-semibold text-surface/95" },
-  { text: "for every workflow.", className: "display text-[clamp(1.6rem,4.2vw,3.4rem)] font-semibold text-surface/95" },
+  { text: "dacoda.ai", className: "display text-[clamp(3.2rem,11vw,9.5rem)] font-extrabold text-white" },
+  { text: "The decisive finish", className: "display text-[clamp(1.5rem,4vw,3.4rem)] font-semibold text-white/95" },
+  { text: "for every workflow.", className: "display text-[clamp(1.5rem,4vw,3.4rem)] font-semibold text-white/95" },
 ];
 
 export function Hero() {
@@ -98,7 +98,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.05, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="max-w-md text-[1.05rem] leading-relaxed text-surface/80 md:text-[1.15rem]"
+              className="max-w-md text-[1.05rem] leading-relaxed text-white/80 md:text-[1.15rem]"
             >
               The AI instrument that writes the coda—reviews, decisions, and
               release clarity, finished with editorial precision.
@@ -110,18 +110,17 @@ export function Hero() {
               transition={{ delay: 1.25, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="mt-8 flex flex-wrap items-center gap-4"
             >
-              <a
+              <motion.a
                 href="#pricing"
-                className="group relative inline-flex items-center overflow-hidden bg-signal px-6 py-3.5 text-white"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                className="mono inline-flex bg-[#e32d26] px-6 py-3.5 text-[12px] uppercase tracking-[0.16em] !text-white transition-colors duration-300 hover:bg-white hover:!text-[#0c1219]"
               >
-                <span className="mono relative z-10 text-[12px] uppercase tracking-[0.16em]">
-                  Compose your coda
-                </span>
-                <span className="absolute inset-0 translate-y-full bg-ink transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
-              </a>
+                Compose your coda
+              </motion.a>
               <a
                 href="#manifesto"
-                className="mono text-[12px] uppercase tracking-[0.16em] text-surface/75 underline decoration-surface/30 underline-offset-8 transition-colors hover:text-surface"
+                className="mono text-[12px] uppercase tracking-[0.16em] text-white/75 underline decoration-white/30 underline-offset-8 transition-colors hover:text-white"
               >
                 Read the manifesto
               </a>
@@ -159,10 +158,10 @@ export function Hero() {
           transition={{ delay: 1.7, duration: 0.8 }}
           className="mt-14 flex items-center justify-between border-t border-white/15 pt-5"
         >
-          <p className="mono text-[10px] uppercase tracking-[0.22em] text-surface/50">
+          <p className="mono text-[10px] uppercase tracking-[0.22em] text-white/50">
             01 — On load
           </p>
-          <p className="mono text-[10px] uppercase tracking-[0.22em] text-surface/50">
+          <p className="mono text-[10px] uppercase tracking-[0.22em] text-white/50">
             Scroll to continue
           </p>
         </motion.div>

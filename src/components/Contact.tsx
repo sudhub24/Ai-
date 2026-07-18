@@ -107,14 +107,12 @@ export function Contact() {
             <div className="sm:col-span-2 flex flex-wrap items-center gap-4">
               <motion.button
                 type="submit"
+                whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 disabled={status === "loading"}
-                className="group relative overflow-hidden bg-signal px-7 py-3.5 text-white disabled:opacity-60"
+                className="mono bg-signal px-7 py-3.5 text-[11px] uppercase tracking-[0.16em] text-white transition-colors duration-300 hover:bg-ink disabled:opacity-60"
               >
-                <span className="mono relative z-10 text-[11px] uppercase tracking-[0.16em]">
-                  {status === "loading" ? "Sending…" : "Send message"}
-                </span>
-                <span className="absolute inset-0 translate-y-full bg-ink transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
+                {status === "loading" ? "Sending…" : "Send message"}
               </motion.button>
 
               <AnimatePresence mode="wait">

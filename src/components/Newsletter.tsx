@@ -66,14 +66,12 @@ export function Newsletter() {
               </label>
               <motion.button
                 type="submit"
+                whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 disabled={status === "loading"}
-                className="group relative overflow-hidden bg-ink px-6 py-3.5 text-surface disabled:opacity-60"
+                className="mono bg-ink px-6 py-3.5 text-[11px] uppercase tracking-[0.16em] text-white transition-colors duration-300 hover:bg-signal disabled:opacity-60"
               >
-                <span className="mono relative z-10 text-[11px] uppercase tracking-[0.16em]">
-                  {status === "loading" ? "Sending…" : "Subscribe"}
-                </span>
-                <span className="absolute inset-0 origin-left scale-x-0 bg-signal transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
+                {status === "loading" ? "Sending…" : "Subscribe"}
               </motion.button>
             </form>
 

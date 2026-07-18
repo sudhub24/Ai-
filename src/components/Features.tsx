@@ -36,7 +36,7 @@ export function Features() {
     <section
       id="features"
       ref={sectionRef}
-      className="relative bg-ink px-5 py-28 text-surface md:px-8 md:py-36"
+      className="relative bg-ink px-5 py-28 text-white md:px-8 md:py-36"
     >
       <div className="mx-auto max-w-[1400px]">
         <Reveal>
@@ -46,7 +46,7 @@ export function Features() {
           <h2 className="display mt-4 max-w-3xl text-[clamp(2.4rem,6vw,4.6rem)] font-extrabold">
             Three surfaces. One finishing practice.
           </h2>
-          <p className="mt-5 max-w-xl text-[1.1rem] leading-relaxed text-surface/65">
+          <p className="mt-5 max-w-xl text-[1.1rem] leading-relaxed text-white/65">
             dacoda sits where work ends—pull requests, decisions, and releases—
             and leaves behind something your team can actually ship.
           </p>
@@ -95,7 +95,7 @@ export function Features() {
                 <h3 className="display mt-4 text-[1.75rem] font-bold leading-tight">
                   {feature.title}
                 </h3>
-                <p className="mt-3 text-[1.02rem] leading-relaxed text-surface/65">
+                <p className="mt-3 text-[1.02rem] leading-relaxed text-white/65">
                   {feature.body}
                 </p>
               </li>

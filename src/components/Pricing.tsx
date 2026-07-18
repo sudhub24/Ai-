@@ -64,8 +64,8 @@ export function Pricing() {
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 className={`flex h-full flex-col border p-8 md:p-9 ${
                   tier.featured
-                    ? "border-signal bg-ink text-surface"
-                    : "border-[var(--rule)] bg-[rgba(245,246,248,0.55)]"
+                    ? "border-signal bg-ink text-white"
+                    : "border-[var(--rule)] bg-[rgba(245,246,248,0.55)] text-ink"
                 }`}
               >
                 <div className="flex items-baseline justify-between gap-4">
@@ -78,7 +78,7 @@ export function Pricing() {
                 </div>
                 <p
                   className={`mt-3 text-[0.98rem] leading-relaxed ${
-                    tier.featured ? "text-surface/65" : "text-ink-soft"
+                    tier.featured ? "text-white/65" : "text-ink-soft"
                   }`}
                 >
                   {tier.desc}
@@ -98,7 +98,7 @@ export function Pricing() {
                   {tier.cadence && (
                     <span
                       className={`mono mb-1 text-[11px] uppercase tracking-[0.12em] ${
-                        tier.featured ? "text-surface/50" : "text-ink-soft"
+                        tier.featured ? "text-white/50" : "text-ink-soft"
                       }`}
                     >
                       {tier.cadence}
@@ -111,7 +111,7 @@ export function Pricing() {
                     <li
                       key={f}
                       className={`flex gap-3 text-[0.98rem] ${
-                        tier.featured ? "text-surface/80" : "text-ink-soft"
+                        tier.featured ? "text-white/80" : "text-ink-soft"
                       }`}
                     >
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-signal" />
@@ -120,30 +120,18 @@ export function Pricing() {
                   ))}
                 </ul>
 
-                <a
+                <motion.a
                   href={tier.name === "Orchestra" ? "#contact" : "#newsletter"}
-                  className={`group relative mt-10 inline-flex overflow-hidden px-5 py-3.5 text-center ${
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  className={`mono mt-10 inline-flex justify-center px-5 py-3.5 text-[11px] uppercase tracking-[0.16em] transition-colors duration-300 ${
                     tier.featured
-                      ? "bg-signal text-white"
-                      : "bg-ink text-surface"
+                      ? "bg-signal text-white hover:bg-white hover:text-ink"
+                      : "bg-ink text-white hover:bg-signal"
                   }`}
                 >
-                  <span className="mono relative z-10 w-full text-[11px] uppercase tracking-[0.16em]">
-                    {tier.cta}
-                  </span>
-                  <span
-                    className={`absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100 ${
-                      tier.featured ? "bg-white" : "bg-signal"
-                    }`}
-                  />
-                  <span
-                    className={`mono absolute inset-0 z-10 flex items-center justify-center text-[11px] uppercase tracking-[0.16em] opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${
-                      tier.featured ? "text-ink" : "text-white"
-                    }`}
-                  >
-                    {tier.cta}
-                  </span>
-                </a>
+                  {tier.cta}
+                </motion.a>
               </motion.article>
             </Reveal>
           ))}
