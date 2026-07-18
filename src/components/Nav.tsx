@@ -58,11 +58,12 @@ export function Nav() {
           href="#pricing"
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.98 }}
-          className={`mono px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] transition-colors duration-300 ${
+          className="mono px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] transition-colors duration-300"
+          style={
             scrolled
-              ? "bg-[#0c1219] text-white hover:bg-[#e32d26]"
-              : "bg-white text-[#0c1219] hover:bg-[#e32d26] hover:text-white"
-          }`}
+              ? { backgroundColor: "#0c1219", color: "#ffffff" }
+              : { backgroundColor: "#ffffff", color: "#0c1219" }
+          }
         >
           Start free
         </motion.a>
