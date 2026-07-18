@@ -2,6 +2,7 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
+  useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
@@ -9,7 +10,14 @@ import { useRef, type MouseEvent } from "react";
 import { MaskedLines } from "./MaskedLines";
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const photoScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const rotateX = useSpring(useTransform(rawY, [-0.5, 0.5], [10, -10]), {
@@ -43,7 +51,7 @@ export function Hero() {
   };
 
   return (
-    <section className="hero" id="top">
+    <section className="hero" id="top" ref={sectionRef}>
       <div className="hero__atmosphere" aria-hidden>
         <div className="hero__beam" />
         <div className="hero__grid" />
@@ -105,13 +113,13 @@ export function Hero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.7 }}
       >
-        <div className="hero__photo">
+        <motion.div className="hero__photo" style={{ y: photoY, scale: photoScale }}>
           <img
             src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=2000&q=80"
             alt="Abstract circuitry and light forming a precise signal field"
           />
           <div className="hero__spotlight" aria-hidden />
-        </div>
+        </motion.div>
 
         <div className="hero__product">
           <motion.div
