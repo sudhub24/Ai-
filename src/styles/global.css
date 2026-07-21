@@ -1,0 +1,139 @@
+/* ————————————————————————————————
+   dacoda.ai — ember on obsidian
+   ———————————————————————————————— */
+
+:root {
+  --ink: #0b0a08;
+  --ink-2: #12100d;
+  --ink-3: #1a1712;
+  --line: rgba(233, 225, 210, 0.12);
+  --line-soft: rgba(233, 225, 210, 0.07);
+  --bone: #e9e1d2;
+  --bone-dim: rgba(233, 225, 210, 0.55);
+  --bone-faint: rgba(233, 225, 210, 0.32);
+  --ember: #ff4d00;
+  --ember-soft: rgba(255, 77, 0, 0.14);
+  --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --mono: "Spline Sans Mono", "SFMono-Regular", Menlo, monospace;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(233, 225, 210, 0.25) var(--ink);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--mono);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--ember);
+  color: var(--ink);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 460;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* film grain over everything */
+.grain {
+  position: fixed;
+  inset: -100%;
+  z-index: 999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  animation: grain-shift 0.9s steps(4) infinite;
+}
+
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 3%); }
+  50% { transform: translate(3%, -2%); }
+  75% { transform: translate(-3%, -3%); }
+  100% { transform: translate(2%, 2%); }
+}
+
+.section {
+  padding: clamp(6rem, 12vw, 10rem) var(--gutter);
+  position: relative;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+
+.kicker::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: var(--ember);
+}
+
+.kicker em {
+  font-style: normal;
+  color: var(--ember);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
