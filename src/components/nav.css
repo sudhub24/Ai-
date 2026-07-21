@@ -1,0 +1,108 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem var(--gutter);
+  transition: background 0.5s var(--ease-out), border-color 0.5s var(--ease-out), padding 0.5s var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
+
+.nav--scrolled {
+  padding: 0.7rem var(--gutter);
+  background: rgba(11, 10, 8, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--line-soft);
+}
+
+.nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.nav__dot {
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  background: var(--ember);
+  box-shadow: 0 0 14px rgba(255, 77, 0, 0.8);
+}
+
+.nav__tld {
+  color: var(--bone-faint);
+  font-style: italic;
+}
+
+.nav__links {
+  display: flex;
+  gap: 2.2rem;
+}
+
+.nav__link {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--bone-dim);
+}
+
+/* hover: text rolls up, ember copy rolls in */
+.nav__link {
+  overflow: hidden;
+  display: inline-block;
+}
+
+.nav__link span {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.nav__link span::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  color: var(--ember);
+}
+
+.nav__link:hover span {
+  transform: translateY(-100%);
+}
+
+.nav__cta {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--bone);
+  padding: 0.65rem 1.3rem;
+  border-radius: 999px;
+  transition: background 0.35s var(--ease-out), transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+
+.nav__cta:hover {
+  background: var(--ember);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 28px rgba(255, 77, 0, 0.35);
+}
+
+@media (max-width: 720px) {
+  .nav__links {
+    display: none;
+  }
+}

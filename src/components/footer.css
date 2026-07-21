@@ -1,0 +1,108 @@
+.footer {
+  background: var(--ink);
+  border-top: 1px solid var(--line-soft);
+  padding: clamp(4rem, 8vw, 6rem) var(--gutter) 1.6rem;
+  overflow: clip;
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.footer__brand {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
+.footer__brand span {
+  color: var(--bone-faint);
+  font-style: italic;
+}
+
+.footer__tag {
+  max-width: 18rem;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--bone-dim);
+}
+
+.footer__head {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--bone-faint);
+  margin-bottom: 0.4rem;
+}
+
+.footer__col a {
+  font-size: 0.82rem;
+  text-decoration: none;
+  color: var(--bone-dim);
+  width: fit-content;
+  transition: color 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+
+.footer__col a:hover {
+  color: var(--ember);
+  transform: translateX(4px);
+}
+
+/* giant clipped wordmark rising from the fold */
+.footer__word-clip {
+  overflow: hidden;
+  margin-top: clamp(3rem, 7vw, 6rem);
+  line-height: 0.78;
+}
+
+.footer__word {
+  font-family: var(--serif);
+  font-size: clamp(6rem, 22vw, 22rem);
+  font-weight: 500;
+  font-variation-settings: "SOFT" 60, "WONK" 1;
+  letter-spacing: -0.045em;
+  line-height: 0.78;
+  text-align: center;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(233, 225, 210, 0.22);
+  user-select: none;
+  will-change: transform;
+}
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line-soft);
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bone-faint);
+}
+
+.footer__up {
+  text-decoration: none;
+  transition: color 0.3s var(--ease-out);
+}
+
+.footer__up:hover {
+  color: var(--ember);
+}
+
+@media (max-width: 800px) {
+  .footer__top {
+    grid-template-columns: 1fr 1fr;
+  }
+}

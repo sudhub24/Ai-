@@ -1,0 +1,83 @@
+.testimonials {
+  background: var(--ink-2);
+  border-top: 1px solid var(--line-soft);
+  overflow: clip;
+}
+
+.testimonials__stage {
+  position: relative;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  min-height: 17rem;
+  max-width: 56rem;
+}
+
+.testimonials__mark {
+  position: absolute;
+  top: -3.5rem;
+  left: -1.2rem;
+  font-family: var(--serif);
+  font-size: 11rem;
+  font-style: italic;
+  line-height: 1;
+  color: var(--ember-soft);
+  pointer-events: none;
+  user-select: none;
+}
+
+.testimonials__quote {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 420;
+  font-style: italic;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.testimonials__attr {
+  margin-top: 2rem;
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+}
+
+.testimonials__attr cite {
+  font-style: normal;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+}
+
+.testimonials__attr span {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-faint);
+}
+
+.testimonials__attr cite::before {
+  content: "— ";
+  color: var(--ember);
+}
+
+.testimonials__nav {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 2.5rem;
+}
+
+.testimonials__dot {
+  width: 2.4rem;
+  height: 2px;
+  border: none;
+  background: var(--line);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.4s var(--ease-out);
+}
+
+.testimonials__dot.is-active {
+  background: var(--ember);
+}
+
+.testimonials__dot:hover {
+  background: var(--bone-dim);
+}

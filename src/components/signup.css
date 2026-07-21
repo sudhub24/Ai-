@@ -1,0 +1,134 @@
+.newsletter {
+  background:
+    radial-gradient(55% 70% at 85% 20%, rgba(255, 77, 0, 0.07), transparent 65%),
+    var(--ink);
+  border-top: 1px solid var(--line-soft);
+}
+
+.newsletter__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: end;
+}
+
+.newsletter__index {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-soft);
+}
+
+.newsletter__index > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.newsletter__index dt {
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--bone-faint);
+  white-space: nowrap;
+}
+
+.newsletter__index dd {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--bone-dim);
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .newsletter__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.newsletter__title {
+  margin-top: 2.4rem;
+  font-size: clamp(2.6rem, 7vw, 6rem);
+  font-weight: 470;
+  font-variation-settings: "SOFT" 40, "WONK" 1;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.newsletter__dot {
+  color: var(--ember);
+}
+
+.newsletter__sub {
+  max-width: 34rem;
+  margin-top: 2rem;
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--bone-dim);
+}
+
+.newsletter__form {
+  display: flex;
+  max-width: 34rem;
+  margin-top: 2.6rem;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.4s var(--ease-out);
+}
+
+.newsletter__form:focus-within {
+  border-color: var(--ember);
+}
+
+.newsletter__form input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 1.1rem 0;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--bone);
+}
+
+.newsletter__form input::placeholder {
+  color: var(--bone-faint);
+}
+
+.newsletter__form button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ember);
+  padding: 0 0 0 1.5rem;
+  transition: letter-spacing 0.4s var(--ease-out), opacity 0.3s;
+}
+
+.newsletter__form button:hover:not(:disabled) {
+  letter-spacing: 0.34em;
+}
+
+.newsletter__form button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.newsletter__done {
+  margin-top: 2.6rem;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--bone);
+}
+
+.newsletter__done span {
+  color: var(--ember);
+  margin-right: 0.5rem;
+}
